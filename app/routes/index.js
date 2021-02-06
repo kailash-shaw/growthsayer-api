@@ -1,0 +1,40 @@
+const auth = require('./auth.routes');
+const user = require('./user.routes');
+const adminUser = require('./adminUser.routes');
+const organizationUser = require('./organizationUser.routes');
+const organization = require('./organization.routes');
+const location = require('./org_route/location.routes');
+const dashboard = require('./org_route/dashboard.routes');
+const distributor = require('./org_route/distributor.routes');
+const orgSetting = require('./org_route/orgSetting.routes');
+const forecast = require('./org_route/forecast.routes');
+const logs = require('./org_route/log.routes');
+const master = require('./master.routes');
+const subscription = require('./subscription.routes');
+const cron = require('./cron.routes');
+const script = require('./script.routes');
+const setting = require('./setting.routes');
+const classHierarchy = require('./classHierarchy.routes');
+const meta = require('./meta.routes');
+
+
+module.exports = function (app) {
+    auth(app);
+    user(app);
+    adminUser(app);
+    organizationUser(app);
+    organization(app);
+    location(app);
+    dashboard(app);
+    master(app);
+    subscription(app);
+    distributor(app);
+    cron(app);
+    script(app);
+    forecast(app);
+    logs(app);
+    setting(app);
+    orgSetting(app);
+    classHierarchy(app);
+    meta(app);
+};

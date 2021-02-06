@@ -1,0 +1,12 @@
+{
+  "type": "service_account",
+  "project_id": "growthsayerdev",
+  "private_key_id": "0fb5f9a0216f8a201aaaa691a3759d01bc26ce24",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvgIBADANBgkqhkiG9w0BAQEFAASCBKgwggSkAgEAAoIBAQDRSw72VarZrkQ/\noeT+k9Bx/a3bbrfUqGO42bJWlQuCjBzWeKdy4M1CVx2DZY6ddDxOCplU9Tm7lRiW\nQ+exNfpBu/oG0y53SYOvnvwOBHeSvtoCkG7Btjchwru6RSGgVuwsohRcQtpuQ6B+\nMF+RU6FzeKZNadO4rPUDqXvoOPOYPplhKcHuQovoiV49RfWO5KKCEcbXfQhZBOUQ\n42ebXVEuo41BLItTVLopez2/M6RIclJPN5UJuUtdVeIEoQkYgcKe+qxheROu+5IR\n+rUWjbb5kiL1XquC1Al1EqG/aI4VKb8c9pQUARUdSnYK6pZm6t48d/IkqedGg6o6\nLzZhZ83FAgMBAAECggEANyJnRCRoOCUMzJiI+zmUSVszICHIIqjjcFBFB0MHP7JK\nbINnVT98QxQw7arkyXzT4BkxsGxTc6OA0SD9WbUnAocTBBZA4OLIYozmyIiLuWg2\nhUNoMfafCnFCw/yvMY6Ec/OUmoNwCGkfT+7NVjrqRsGLScxtnnJNr1PIFPJf1YR6\nK8DpQxAlu2XHX2kP11uTMvGpgzdaqNSaE0uLjJn+yXgCKp4ZcE/GziW2xdxNJMfC\njUNVEX6GqZWMuGK2Qn6XI5IcqGdma6JU9JqUIQZZs8AGr9F8+kKEw+pD+HuD1tEC\n0NW9slJOMK0BL7onFE6loCyLbM8S6aIv5ldsfhdP5wKBgQDqF4NaIMzxaLTt5ebv\nNSSABLzADS3R93IOLCuM5cEpfLqi3HSjA5YwJzqjy7lW7ZBMs2h4ryKPrvdbzJpS\ns6Gr2J7v+n8ZP2HF84QUoyLynnSdvbBMoKGgs118EvF7k8GhelH18Mm1EZGD/euL\nOg6cLgaYacJP2PwRo4Es62J+SwKBgQDk4Wg7IDdo9yEYn23sX3fPS9DR10OFtXW0\nHZjX+LEURUocpOAuBvb3O9v6nU2UnD0/ORIAvTOoIO2YpMyCjUjAUS7Pj1hcoJEf\nHs3OIn4wQE9jZZnpLoZSNiUZ45qLNXd7r1esli28mmkXOpSNDifJOYnFXLWFZrUO\n/ZyfsR0aLwKBgQCehWWxttyR7fH31+PWwQoClzKqa0JIGWTnLAoh08RGr+xDNT7W\n1SrzWN1g5iiQMTeyeRuZ/h9NZZKkW511u6cTlBGtONiw5Db1sb4Tq5WS7rLRzw6A\nFZbeGBiKWNmmcZyCGS8/eNte/pKn61+CXMJgCNr2g0fOgoXP/AURwiRkmQKBgGnE\nVBNGjvR9hxjGy9g4QbhUk7n0nOpT8YF7T981uDbi0h2sf0AlzchwK/aC7I/pJ1Bp\nAg2/YPinxsQMG8mUmnLs0RHvbujW9lkINhi0zdVkUotfLyGXc1DYXoq5J/h+i6ln\nXL+PYrFONZQbaPxJ907AvQ6sCeIMlUzJG7Cb+xPXAoGBAJII5SQI6Ly0UVPOocEJ\nmenbxaw9w5HLwrtUvkLopYuGrM2EqaGDl1BUO1AMH40bcBxTg4MGiQ+h8sRf2E6D\nxP+NKJBllVnHgSZPQylsL9YeREpdnurP28o1asqZ1PXzAs0Oz9hBWjXRXAtHUQ7U\n7qZDntftJTbEwSKi8T2Q9+dE\n-----END PRIVATE KEY-----\n",
+  "client_email": "newkarcloud@growthsayerdev.iam.gserviceaccount.com",
+  "client_id": "102903203410051094286",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/newkarcloud%40growthsayerdev.iam.gserviceaccount.com"
+}

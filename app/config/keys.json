@@ -1,0 +1,12 @@
+{
+  "type": "service_account",
+  "project_id": "growthsayer-back-end",
+  "private_key_id": "39d7a91ae10486df1e2e45e959d0c6bb6664d086",
+  "private_key": "-----BEGIN PRIVATE KEY-----\nMIIEvQIBADANBgkqhkiG9w0BAQEFAASCBKcwggSjAgEAAoIBAQCbhhN5FVxjtQZU\nQdX7DQEWuL+t4TRKYlTmQKoFhXo7LJKAq8O2SA1hj39ISmv9wh7aGP8KzBCfVh7S\nJO1crK5DCPVDYixpW8h/pnMEydwLDDDjYq1OIpHEhoquRsXrgSs0h8WYKkwrisap\n0rh8JXvzJvq0doFwa4oj6ztt5FUYMK7y5pOzcmqUb5M+KLtwjfz+xLbw+Vqq33t0\nYHmEJbIQjf+eC+z3yUy6sjFIDB6XleooDE3LwcAD6OsjzZz40Sez6AZi6FUZOSdz\ncPuCaZgVWZltgCqKPshgJxh2q185lgkOIbkOSP0EY+akfaTYVBZZh1Lb2GuK4Xc8\nWTBQ5RY3AgMBAAECggEAAbVnYV0qtq22dBaFE00BRg6hjHd865RI+n6bX5Qn056Z\nvXAlpksEWp4I9/JZXWBUlnDP3H6BcD6x9/0P3oTHJVVj3Gmns0Ce40gg21ycXkK0\nBst+u+0FTPNtcpy0b/HrV5hmQ1WzoIbVx+fYvwRqaDF1b6Ydpe6Ihfx/mqV3idx6\nq/8DvQA0abCFH5D6XpFCacfB4tpb1ypPx1Dd+cI2NNVjDyVTWfI82o0/XiDbsyVW\njRnYjZrTuyRSkSamum/B5lV2oJBgETD9TnW4i3YUKlar6kRqpeQrr6W4iEM6k360\nO4DbLDDpKKs1bLHTbAyB3sNXjforjXCO/L1kcPf3AQKBgQDQ65C4OMZYk7n8h2pe\nzuMt6NsAGGeGbMpSDLmQdvToFaF1a6zfzezuwZyoT2b/VV7RxR+ueMX47fJRo5EX\ng8PgXGnuu4e7gqWjSKC3u3c6zrW3fSxcXnVnpojDnXjsyLjVnZQaBuxo5qwljYcD\nrR7JcTRQ2GBmdxMyPV1b2kNuHwKBgQC+kh0QGI8fjS16PRuKTeNZYfDxprRtTPY/\nlO78B29hEz8RHlLJJ9+jYZTaQoUu5tLvsm102lCi1IWi7ryQcr7v17gP0mYQf3Hq\nw1ZOvA7xCeXs+5ZTChLFxH76iw9N6rhR8ZagFCHJmVIIPDUqdTBZ94mmhbM1klgS\nwbF0Vcak6QKBgQC4W6dRaYheEb5FwZl0IE0I7jqTUvXIAahnzyLRAKgNRUk9PM9I\nj4dNCT0cqTTSjJsnsTPL2neYuyDiOdyHS5dGHUa9jG6yYQ+ZjzWD7MHB+zcPvD2x\nJQmldaeqNwPGrzmsB2nxrbpgt22hlcpWzCYmzObFkKtAwEMISm5f57MpMQKBgDDZ\nRUfd87nzt0eRKGEQTAmaWGepArDNvIVZyNSjl0I767uYmUHkzaeUmNJFoNv/4Ov+\nQZ5lY6wJa+Py7DTepODX2996YB00fd/eiF4QSIgysFRJvSO1/k/haWcRhC/Fzc97\nbM/FuU9y1Js1y68BcQ5urEMaHHDL/XV5XuJiJlQZAoGAQ9m7jbiKABqxjAZ9RkFj\nVPHPdDyriSZWFQLGyzFxdEicLi4mlCu5hQ9rui9tCx+Aq/Y2uvZ/hfvcjdjDAWKn\nHmwHVQoSP366u7INEfVNipb+Fvwu5L86Gkk4HmNxPMQeYPS1odF+V7gQoGiTTEEr\nlW/p7TDefzJLhvC1HiyEGuI=\n-----END PRIVATE KEY-----\n",
+  "client_email": "upload-bucket@growthsayer-back-end.iam.gserviceaccount.com",
+  "client_id": "103038024301686614326",
+  "auth_uri": "https://accounts.google.com/o/oauth2/auth",
+  "token_uri": "https://oauth2.googleapis.com/token",
+  "auth_provider_x509_cert_url": "https://www.googleapis.com/oauth2/v1/certs",
+  "client_x509_cert_url": "https://www.googleapis.com/robot/v1/metadata/x509/upload-bucket%40growthsayer-back-end.iam.gserviceaccount.com"
+}
