@@ -1,0 +1,4831 @@
+{
+	"info": {
+		"_postman_id": "26ac1386-8996-41e0-bdb6-792cbd8f8539",
+		"name": "growthsayer-api",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "Auth",
+			"item": [
+				{
+					"name": "singn in",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\":\"admin@yopmail.com\",\n    \"password\":\"ps@5436\"  \n    \n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/signin",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"signin"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Forget Password",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\":\"user3@yopmail.com\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/forget-password",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"forget-password"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Reset Password",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"password_public_id\":\"15972982686632391daacc6\",\n    \"password\":\"1234567\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/reset-password",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"reset-password"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Change Password",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"old_password\":\"123456\",\n    \"password\":\"123456\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/change-password",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"change-password"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "logout",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\":\"admin@yopmail.com\",\n    \"password\":\"123456\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/logout",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"logout"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Master",
+			"item": [
+				{
+					"name": "All master data",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": []
+						},
+						"url": {
+							"raw": "{{url}}/master/all-data",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"master",
+								"all-data"
+							]
+						},
+						"description": "get all master data"
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Admin user",
+			"item": [
+				{
+					"name": "Admin Registration",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\":\"user3@yopmail.com\",\n    \"first_name\":\"org\",\n    \"last_name\":\"user\",\n    \"password\":\"123456\",\n    \"phone_no\":9163003897,\n    \"status_id\":\"1\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/admin/user/registration",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"admin",
+								"user",
+								"registration"
+							],
+							"query": [
+								{
+									"key": "email",
+									"value": "kailash@yopmail.com",
+									"disabled": true
+								}
+							]
+						},
+						"description": "We can add both organization admin and employee.\r\nFor admin user_type_id=2\r\nand for employee user_type_id=3"
+					},
+					"response": []
+				},
+				{
+					"name": "Admin Update",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"user_public_id\":\"1598017185411ce8aba1329\",\n    \"email\":\"SN1@yopmail.com\",\n    \"first_name\":\"kkkkk\",\n    \"last_name\":\"user\",\n    \"phone_no\":9163003897,\n    \"status_id\":\"1\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/admin/user/update",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"admin",
+								"user",
+								"update"
+							],
+							"query": [
+								{
+									"key": "email",
+									"value": "kailash@yopmail.com",
+									"disabled": true
+								}
+							]
+						},
+						"description": "We can add both organization admin and employee.\r\nFor admin user_type_id=2\r\nand for employee user_type_id=3"
+					},
+					"response": []
+				},
+				{
+					"name": "Admin update password",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"user_public_id\":\"0ST4qISWuh\",\n    \"password\":1234567\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/admin/user/update-password",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"admin",
+								"user",
+								"update-password"
+							],
+							"query": [
+								{
+									"key": "email",
+									"value": "kailash@yopmail.com",
+									"disabled": true
+								}
+							]
+						},
+						"description": "We can add both organization admin and employee.\r\nFor admin user_type_id=2\r\nand for employee user_type_id=3"
+					},
+					"response": []
+				},
+				{
+					"name": "Admin User list",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": []
+						},
+						"url": {
+							"raw": "{{url}}/admin/user/list?limit=10&offset=0&name=&email=&phone=",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"admin",
+								"user",
+								"list"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "10"
+								},
+								{
+									"key": "offset",
+									"value": "0"
+								},
+								{
+									"key": "name",
+									"value": ""
+								},
+								{
+									"key": "email",
+									"value": ""
+								},
+								{
+									"key": "phone",
+									"value": ""
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Admin View/Edit",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "user_public_id",
+									"value": "R66zWtzdWx",
+									"description": "user public id",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url}}/admin/user/edit",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"admin",
+								"user",
+								"edit"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Admin User Delete",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "user_public_id",
+									"value": "15973314051262a4b70e1ec",
+									"description": "organization user public id",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url}}/admin/user/delete",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"admin",
+								"user",
+								"delete"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Admin Profile Update",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"first_name\":\"update testing\",\n    \"last_name\":\"admin\",\n    \"email\":\"admin@yopmail.com\",\n    \"phone_no\":\"(916) 300-3897\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/admin/user/update-profile",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"admin",
+								"user",
+								"update-profile"
+							],
+							"query": [
+								{
+									"key": "email",
+									"value": "kailash@yopmail.com",
+									"disabled": true
+								}
+							]
+						},
+						"description": "We can add both organization admin and employee.\r\nFor admin user_type_id=2\r\nand for employee user_type_id=3"
+					},
+					"response": []
+				},
+				{
+					"name": "Admin update profile-pic",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": "/home/administrator/Pictures/Wallpapers/0.jpeg"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url}}/admin/user/update-profile-pic",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"admin",
+								"user",
+								"update-profile-pic"
+							],
+							"query": [
+								{
+									"key": "email",
+									"value": "kailash@yopmail.com",
+									"disabled": true
+								}
+							]
+						},
+						"description": "We can add both organization admin and employee.\r\nFor admin user_type_id=2\r\nand for employee user_type_id=3"
+					},
+					"response": []
+				},
+				{
+					"name": "Admin delete profile-pic",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/admin/user/delete-profile-pic",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"admin",
+								"user",
+								"delete-profile-pic"
+							],
+							"query": [
+								{
+									"key": "email",
+									"value": "kailash@yopmail.com",
+									"disabled": true
+								}
+							]
+						},
+						"description": "We can add both organization admin and employee.\r\nFor admin user_type_id=2\r\nand for employee user_type_id=3"
+					},
+					"response": []
+				}
+			],
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "Organization",
+			"item": [
+				{
+					"name": "Organizations create",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\":\"Dynamic Database\",\n    \"status_id\":\"1\",\n    \"org_type_id\":[1,2],\n    \"api_id\":1,\n  \n    \"first_name\":\"Dyna\",\n    \"last_name\":\"User\",\n    \"email\":\"dyna_user@yopmail.com\",\n    \"password\":\"123456\",\n    \"phone_no\":\"9163003897\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/organization/create",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"organization",
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Organization view",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "org_public_id",
+									"value": "{{org_public_id}}",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url}}/organization/view",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"organization",
+								"view"
+							]
+						},
+						"description": "It will be for individual orgnization."
+					},
+					"response": []
+				},
+				{
+					"name": "Organization update",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n\"org_public_id\":{{org_public_id}},\n\"name\":\"kar accademy\",\n\"org_type_id\":[1,3],\n\"api_id\":1,\n\"status_id\":\"0\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/organization/update",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"organization",
+								"update"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "1",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Organization list",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": []
+						},
+						"url": {
+							"raw": "{{url}}/organization/list?limit=20&offset=0&org_name=&id=",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"organization",
+								"list"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "20"
+								},
+								{
+									"key": "offset",
+									"value": "0"
+								},
+								{
+									"key": "org_name",
+									"value": ""
+								},
+								{
+									"key": "id",
+									"value": ""
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Organization delete",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "org_public_id",
+									"value": "{{org_public_id}}",
+									"description": "organization  public id",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url}}/organization/delete",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"organization",
+								"delete"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Organization location list",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "org_public_id",
+									"value": "{{org_public_id}}",
+									"description": "organization public id",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url}}/organization/location-list",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"organization",
+								"location-list"
+							]
+						},
+						"description": "get all location list with reference of organization public id"
+					},
+					"response": []
+				},
+				{
+					"name": "Organization Subscription assign",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"org_public_id\":{{org_public_id}},\n    \"subscription_plan_id\":\"9\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/organization/subscription-assign",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"organization",
+								"subscription-assign"
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"auth": {
+				"type": "bearer",
+				"bearer": [
+					{
+						"key": "token",
+						"value": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpZCI6NSwib3JnX2xvY2F0aW9uX2lkIjoxLCJlbWFpbCI6ImthaWxhc2hAeW9wbWFpbC5jb20iLCJ1c2VyX3R5cGVzIjoiQWRtaW4iLCJpYXQiOjE1OTY3ODQwOTEsImV4cCI6MTU5Njg3MDQ5MX0.F2BAUF2EvKkJmQgKsClkuHMI-S0mAi8-qMvwBcPFWx8",
+						"type": "string"
+					}
+				]
+			},
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "Organization user",
+			"item": [
+				{
+					"name": "Organization-User-Login",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"email\":\"jvarsames@lovaco.com\",\n    \"password\":\"$Qq123456\"\n    \n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/organization/user/signin",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"organization",
+								"user",
+								"signin"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "User registration",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "org_public_id",
+									"value": "{{org_public_id}}",
+									"description": "org public key",
+									"type": "text"
+								},
+								{
+									"key": "email",
+									"value": "user10@yopmail.com",
+									"type": "text"
+								},
+								{
+									"key": "password",
+									"value": "123456",
+									"type": "text"
+								},
+								{
+									"key": "first_name",
+									"value": "org",
+									"type": "text"
+								},
+								{
+									"key": "last_name",
+									"value": "user",
+									"type": "text"
+								},
+								{
+									"key": "phone_no",
+									"value": "9163003897",
+									"type": "text"
+								},
+								{
+									"key": "user_type_id",
+									"value": "3",
+									"type": "text"
+								},
+								{
+									"key": "profile_image",
+									"value": "0",
+									"type": "text"
+								},
+								{
+									"key": "status_id",
+									"value": "1",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url}}/organization/user/registration",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"organization",
+								"user",
+								"registration"
+							],
+							"query": [
+								{
+									"key": "email",
+									"value": "kailash@yopmail.com",
+									"disabled": true
+								}
+							]
+						},
+						"description": "We can add both organization admin and employee.\r\nFor admin user_type_id=2\r\nand for employee user_type_id=3"
+					},
+					"response": []
+				},
+				{
+					"name": "User update",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "org_public_id",
+									"value": "{{org_public_id}}",
+									"description": "org public key",
+									"type": "text"
+								},
+								{
+									"key": "user_public_id",
+									"value": "1598017185411ce8aba1329",
+									"description": "user public id",
+									"type": "text"
+								},
+								{
+									"key": "email",
+									"value": "SN1@yopmail.com",
+									"type": "text"
+								},
+								{
+									"key": "first_name",
+									"value": "kkkkk",
+									"type": "text"
+								},
+								{
+									"key": "last_name",
+									"value": "user",
+									"type": "text"
+								},
+								{
+									"key": "phone_no",
+									"value": "9163003897",
+									"type": "text"
+								},
+								{
+									"key": "user_type_id",
+									"value": "2",
+									"type": "text"
+								},
+								{
+									"key": "profile_image",
+									"value": "0",
+									"type": "text"
+								},
+								{
+									"key": "status_id",
+									"value": "1",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url}}/organization/user/update",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"organization",
+								"user",
+								"update"
+							],
+							"query": [
+								{
+									"key": "email",
+									"value": "kailash@yopmail.com",
+									"disabled": true
+								}
+							]
+						},
+						"description": "We can add both organization admin and employee.\r\nFor admin user_type_id=2\r\nand for employee user_type_id=3"
+					},
+					"response": []
+				},
+				{
+					"name": "User update password",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"user_public_id\":\"160735411879224d6e3dfce\",\n    \"password\":\"123456\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/organization/user/update-password",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"organization",
+								"user",
+								"update-password"
+							],
+							"query": [
+								{
+									"key": "email",
+									"value": "kailash@yopmail.com",
+									"disabled": true
+								}
+							]
+						},
+						"description": "We can add both organization admin and employee.\r\nFor admin user_type_id=2\r\nand for employee user_type_id=3"
+					},
+					"response": []
+				},
+				{
+					"name": "User list",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "org_public_id",
+									"value": "{{org_public_id}}",
+									"description": "organization public id",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url}}/organization/user/list?limit=10&offset=2&name=&email=&phone=",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"organization",
+								"user",
+								"list"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "10"
+								},
+								{
+									"key": "offset",
+									"value": "2"
+								},
+								{
+									"key": "name",
+									"value": ""
+								},
+								{
+									"key": "email",
+									"value": ""
+								},
+								{
+									"key": "phone",
+									"value": ""
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "User view/edit",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"user_public_id\":\"{{org_public_id}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/organization/user/edit",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"organization",
+								"user",
+								"edit"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "user delete",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "user_public_id",
+									"value": "{{org_public_id}}",
+									"description": "organization user public id",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url}}/organization/user/delete",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"organization",
+								"user",
+								"delete"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "User profile update",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"first_name\":\"update testing\",\n    \"last_name\":\"admin\",\n    \"email\":\"admin@yopmail.com\",\n    \"phone_no\":\"(916) 300-3897\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/organization/user/update-profile",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"organization",
+								"user",
+								"update-profile"
+							],
+							"query": [
+								{
+									"key": "email",
+									"value": "kailash@yopmail.com",
+									"disabled": true
+								}
+							]
+						},
+						"description": "We can add both organization admin and employee.\r\nFor admin user_type_id=2\r\nand for employee user_type_id=3"
+					},
+					"response": []
+				},
+				{
+					"name": "User update profile-pic",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": "/home/administrator/Pictures/Screenshot from 2020-09-15 20-36-45.png"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url}}/organization/user/update-profile-pic",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"organization",
+								"user",
+								"update-profile-pic"
+							],
+							"query": [
+								{
+									"key": "email",
+									"value": "kailash@yopmail.com",
+									"disabled": true
+								}
+							]
+						},
+						"description": "We can add both organization admin and employee.\r\nFor admin user_type_id=2\r\nand for employee user_type_id=3"
+					},
+					"response": []
+				},
+				{
+					"name": "User delete profile-pic",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/organization/user/delete-profile-pic",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"organization",
+								"user",
+								"delete-profile-pic"
+							],
+							"query": [
+								{
+									"key": "email",
+									"value": "kailash@yopmail.com",
+									"disabled": true
+								}
+							]
+						},
+						"description": "We can add both organization admin and employee.\r\nFor admin user_type_id=2\r\nand for employee user_type_id=3"
+					},
+					"response": []
+				}
+			],
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "Location",
+			"item": [
+				{
+					"name": "Location Import",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "org_public_id",
+									"value": "{{org_public_id}}",
+									"type": "text"
+								},
+								{
+									"key": "file",
+									"type": "file",
+									"src": "/E:/td_bu/location-sample-file.csv"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url}}/location/import",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"location",
+								"import"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Location create",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"org_public_id\":\"{{org_public_id}}\",\n    \"ext_location_id\":\"123456\",\n    \"location_name\":\"purbalok\",\n    \"address\":\"purbalok\",\n    \"city\":\"kolkata\",\n    \"state\":\"west bengal\",\n    \"country_id\":\"1\",\n    \"is_primary\":\"1\",\n    \"zip_code\":\"700026\",\n    \"status_id\":\"1\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/location/create",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"location",
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Location list",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "org_public_id",
+									"value": "{{org_public_id}}",
+									"description": "organization public id",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url}}/location/list?limit=100&offset=0&id=&address=&sort_by=location_name&sort_type=desc",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"location",
+								"list"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "100"
+								},
+								{
+									"key": "offset",
+									"value": "0"
+								},
+								{
+									"key": "id",
+									"value": ""
+								},
+								{
+									"key": "address",
+									"value": ""
+								},
+								{
+									"key": "sort_by",
+									"value": "location_name"
+								},
+								{
+									"key": "sort_type",
+									"value": "desc"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Location view",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "org_public_id",
+									"value": "{{org_public_id}}",
+									"description": "organization public id",
+									"type": "text"
+								},
+								{
+									"key": "loc_public_id",
+									"value": "160474366102090d00d468c",
+									"description": "location public id",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url}}/location/view",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"location",
+								"view"
+							]
+						},
+						"description": "It will be for individual orgnization."
+					},
+					"response": []
+				},
+				{
+					"name": "Location update",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "org_public_id",
+									"value": "{{org_public_id}}",
+									"description": "organization public id",
+									"type": "text"
+								},
+								{
+									"key": "loc_public_id",
+									"value": "160474366102090d00d468c",
+									"description": "location public id",
+									"type": "text"
+								},
+								{
+									"key": "ext_location_id",
+									"value": "1234567",
+									"type": "text"
+								},
+								{
+									"key": "location_name",
+									"value": "kolkata",
+									"type": "text"
+								},
+								{
+									"key": "address",
+									"value": "purbalok5",
+									"type": "text"
+								},
+								{
+									"key": "city",
+									"value": "kolkata",
+									"type": "text"
+								},
+								{
+									"key": "state",
+									"value": "west bengal",
+									"type": "text"
+								},
+								{
+									"key": "country_id",
+									"value": "256",
+									"type": "text"
+								},
+								{
+									"key": "is_primary",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "zip_code",
+									"value": "700026",
+									"type": "text"
+								},
+								{
+									"key": "status_id",
+									"value": "1",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url}}/location/update",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"location",
+								"update"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "1",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Location delete",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "loc_public_id",
+									"value": "15988828384887cd9681cf5",
+									"description": "location public id",
+									"type": "text"
+								},
+								{
+									"key": "org_public_id",
+									"value": "{{org_public_id}}",
+									"description": "organization  public id",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url}}/location/delete",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"location",
+								"delete"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "1",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Distributor",
+			"item": [
+				{
+					"name": "Distributor Import",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "org_public_id",
+									"value": "{{org_public_id}}",
+									"type": "text"
+								},
+								{
+									"key": "file",
+									"type": "file",
+									"src": "/home/administrator/Desktop/td_bu/distributor-sample-file.csv"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url}}/distributor/import",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"distributor",
+								"import"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Distributor create",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"org_public_id\":\"{{org_public_id}}\",\n    \"distributor_name\": \"req.body.distributor_name\",\n    \"website\": \"req.body.website\",\n    \"address\": \"req.body.address\",\n    \"address2\": \"req.body.address2\",\n    \"city\":\" req.body.city\",\n    \"state\": \"req.body.state\",\n    \"zip\": \"req.body.zip\",\n    \"contact_name\": \"req.body.contact_name\",\n    \"email\": \"req.body.email\",\n    \"phone_number\": \"req.body.phone_number\",\n    \"status_id\": \"1\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/distributor/create",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"distributor",
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Distributor list",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "org_public_id",
+									"value": "{{org_public_id}}",
+									"description": "organization public id",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url}}/distributor/list?limit=1000&offset=0&id=&name=&sort_by=distributor_name&sort_type=desc",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"distributor",
+								"list"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "1000"
+								},
+								{
+									"key": "offset",
+									"value": "0"
+								},
+								{
+									"key": "id",
+									"value": ""
+								},
+								{
+									"key": "name",
+									"value": ""
+								},
+								{
+									"key": "sort_by",
+									"value": "distributor_name"
+								},
+								{
+									"key": "sort_type",
+									"value": "desc"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Distributor view",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "org_public_id",
+									"value": "{{org_public_id}}",
+									"description": "organization public id",
+									"type": "text"
+								},
+								{
+									"key": "id",
+									"value": "29",
+									"description": "id",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url}}/distributor/view",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"distributor",
+								"view"
+							]
+						},
+						"description": "It will be for individual orgnization."
+					},
+					"response": []
+				},
+				{
+					"name": "Distributor update",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"org_public_id\":\"{{org_public_id}}\",\n    \"id\":\"29\",\n   \"distributor_name\": \"kailash\",\n    \"website\": \"kailash.com\",\n    \"address\": \"hazra\",\n    \"address2\": \"rashbehari\",\n    \"city\":\"kolkata\",\n    \"state\": \"west bengal\",\n    \"zip\": \"71515151\",\n    \"contact_name\": \"ramesh\",\n    \"email\": \"kailash@yopmail.com\",\n    \"phone_number\": \"989656\",\n    \"status_id\": \"1\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/distributor/update",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"distributor",
+								"update"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "1",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Distributor delete",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "id",
+									"value": "29",
+									"description": " id",
+									"type": "text"
+								},
+								{
+									"key": "org_public_id",
+									"value": "{{org_public_id}}",
+									"description": "organization public id",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url}}/distributor/delete",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"distributor",
+								"delete"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "1",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			],
+			"event": [
+				{
+					"listen": "prerequest",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				},
+				{
+					"listen": "test",
+					"script": {
+						"type": "text/javascript",
+						"exec": [
+							""
+						]
+					}
+				}
+			]
+		},
+		{
+			"name": "Subscription Plan",
+			"item": [
+				{
+					"name": "Subscription create",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\":\"Basic add\",\n    \"description\":\"This is demo plan\",\n    \"monthly_price\":\"15.156\",\n    \"status_id\":\"1\",\n    \"features\":[1,2,3]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/subscription/create",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"subscription",
+								"create"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Subscription list",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": []
+						},
+						"url": {
+							"raw": "{{url}}/subscription/list",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"subscription",
+								"list"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "10",
+									"disabled": true
+								},
+								{
+									"key": "offset",
+									"value": "0",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Subscription view",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "sub_plan_id",
+									"value": "1",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url}}/subscription/view",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"subscription",
+								"view"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Subscription update",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"sub_plan_id\":9,\n    \"name\":\"Basic update\",\n    \"description\":\"This is demo plan\",\n    \"monthly_price\":\"20.156\",\n    \"status_id\":\"1\",\n    \"features\":[3,2]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/subscription/update",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"subscription",
+								"update"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "1",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Subscription delete",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "loc_public_id",
+									"value": "15970389328300427572cc8",
+									"description": "location public id",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url}}/subscription/delete",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"subscription",
+								"delete"
+							],
+							"query": [
+								{
+									"key": "id",
+									"value": "1",
+									"disabled": true
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Setting",
+			"item": [
+				{
+					"name": "Org-setting",
+					"item": [
+						{
+							"name": "Org-Setting-List",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{auth_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"org_public_id\":\"{{org_public_id}}\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}/org/setting/list?offset=0&limit=10",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"org",
+										"setting",
+										"list"
+									],
+									"query": [
+										{
+											"key": "offset",
+											"value": "0"
+										},
+										{
+											"key": "limit",
+											"value": "10"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Org-Setting-Edit/View",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{auth_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"id\":1,\n    \"org_public_id\":\"{{org_public_id}}\"\n}\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}/org/setting/edit",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"org",
+										"setting",
+										"edit"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Org-Setting-Update",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{auth_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"id\":8,\n    \"org_public_id\":\"{{org_public_id}}\",\n    \"value\":\"{\\\"list\\\":[{\\\"key\\\":\\\"actual\\\", \\\"value\\\": \\\"Actual\\\"}, {\\\"key\\\":\\\"auto\\\", \\\"value\\\": \\\"Auto\\\"}, {\\\"key\\\":\\\"wp\\\", \\\"value\\\": \\\"Working Plan\\\"}, {\\\"key\\\":\\\"mp\\\", \\\"value\\\": \\\"Monthly Plan\\\"}, {\\\"key\\\":\\\"op\\\", \\\"value\\\": \\\"Original Plan\\\"}], \\\"default\\\":\\\"actual\\\"}\"\n}\n",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}/org/setting/update",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"org",
+										"setting",
+										"update"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Setting-Create-By-Value",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"name\": \"setting13\",\n    \"value\": \"11\",\n    \"status_id\": \"1\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/setting/create-by-value",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"setting",
+								"create-by-value"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Setting-Create-By-ID",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"setting_id\": [14,15]\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/setting/create-by-id",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"setting",
+								"create-by-id"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Setting-Alter",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"alter\": \"ALTER TABLE replaceDB.org_locations ADD ext_location_id VARCHAR(100) NULL DEFAULT NULL AFTER masking_id;\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/setting/alter",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"setting",
+								"alter"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "DROP-DataBase",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"db_name\":[\"org3\",\"org4\",\"org5\",\"org6\",\"org7\",\"org8\",\"org9\",\"org10\",\"org11\",\"org12\",\"org13\",\"org14\",\"org15\",\"org16\",\"org17\",\"org18\",\"org19\",\"org22\"],\n    \"alter\": \"drop database replaceDB\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/setting/drop-db",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"setting",
+								"drop-db"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Setting-List",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "{{url}}/setting/list?offset=0&limit=10",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"setting",
+								"list"
+							],
+							"query": [
+								{
+									"key": "offset",
+									"value": "0"
+								},
+								{
+									"key": "limit",
+									"value": "10"
+								}
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Setting-Edit",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"id\":3\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/setting/edit",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"setting",
+								"edit"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Setting-Update",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"id\":3,\n    \"value\": \"10\"\n}\n",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/setting/update",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"setting",
+								"update"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Class-Hierarchy",
+			"item": [
+				{
+					"name": "Class Hierarchy List",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/class/hierarchy-list",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"class",
+								"hierarchy-list"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Meta",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/meta/list",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"meta",
+								"list"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "MENU",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/class/menu-list",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"class",
+								"menu-list"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "ORG MENU LIST",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"org_public_id\":{{org_public_id}}\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/class/org-menu-list",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"class",
+								"org-menu-list"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Import-Data",
+			"item": [
+				{
+					"name": "BU",
+					"item": [
+						{
+							"name": "Forecast-BU-Week-ID",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{auth_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "org_public_id",
+											"value": "{{org_public_id}}",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{url}}/forecast/bu-week-id",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"forecast",
+										"bu-week-id"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Forecast-BU-Actual-Import",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{auth_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "org_public_id",
+											"value": "{{org_public_id}}",
+											"type": "text"
+										},
+										{
+											"key": "file",
+											"type": "file",
+											"src": "/C:/Users/kailash/Desktop/td/bu-forecast-local.csv"
+										},
+										{
+											"key": "week_id",
+											"value": "2023_11\n",
+											"type": "text"
+										},
+										{
+											"key": "import_type",
+											"value": "1",
+											"type": "text"
+										},
+										{
+											"key": "update_confirmed",
+											"value": "1",
+											"type": "text"
+										},
+										{
+											"key": "onboarding",
+											"value": "1",
+											"description": "1=fresh, 0=maintenance",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{url}}/forecast/bu-actual-import",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"forecast",
+										"bu-actual-import"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Forecast-BU-Action List",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{auth_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "org_public_id",
+											"value": "{{org_public_id}}",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{url}}/forecast/bu-actual-list",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"forecast",
+										"bu-actual-list"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Forecast-BU-Forecast-List",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{auth_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"org_public_id\":\"{{org_public_id}}\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}/forecast/bu-forecast-list?limit=170&offset=0&product_id=&location_id=&distributor_id=&week_of_creation=2020_33&class_id=10",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"forecast",
+										"bu-forecast-list"
+									],
+									"query": [
+										{
+											"key": "limit",
+											"value": "170"
+										},
+										{
+											"key": "offset",
+											"value": "0"
+										},
+										{
+											"key": "product_id",
+											"value": ""
+										},
+										{
+											"key": "location_id",
+											"value": ""
+										},
+										{
+											"key": "distributor_id",
+											"value": ""
+										},
+										{
+											"key": "week_of_creation",
+											"value": "2020_33"
+										},
+										{
+											"key": "class_id",
+											"value": "10"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Forecast-BU-Forecast-Line-Chart",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{auth_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"org_public_id\":\"{{org_public_id}}\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}/forecast/bu-forecast-line-chart?item_id=1",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"forecast",
+										"bu-forecast-line-chart"
+									],
+									"query": [
+										{
+											"key": "item_id",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Forecast-BU-Forecast-Download",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{auth_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}/forecast/bu-forecast-download?org_public_id={{org_public_id}}&token={{auth_token}}",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"forecast",
+										"bu-forecast-download"
+									],
+									"query": [
+										{
+											"key": "org_public_id",
+											"value": "{{org_public_id}}"
+										},
+										{
+											"key": "token",
+											"value": "{{auth_token}}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Forecast-BU-Week-Of-Creation",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{auth_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "org_public_id",
+											"value": "{{org_public_id}}",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{url}}/forecast/bu-woc",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"forecast",
+										"bu-woc"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "TD",
+					"item": [
+						{
+							"name": "Forecast-TD-Week-ID",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{auth_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "org_public_id",
+											"value": "{{org_public_id}}",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{url}}/forecast/td-week-id",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"forecast",
+										"td-week-id"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Forecast-TD-Actual-Import",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{auth_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "org_public_id",
+											"value": "{{org_public_id}}",
+											"type": "text"
+										},
+										{
+											"key": "file",
+											"type": "file",
+											"src": "/C:/Users/kailash/Desktop/td/td-forecast-local.csv"
+										},
+										{
+											"key": "week_id",
+											"value": "2023_11",
+											"type": "text"
+										},
+										{
+											"key": "import_type",
+											"value": "1",
+											"description": "1=new entry, 2=update",
+											"type": "text"
+										},
+										{
+											"key": "update_confirmed",
+											"value": "1",
+											"description": "1=yes update,0=default",
+											"type": "text"
+										},
+										{
+											"key": "onboarding",
+											"value": "1",
+											"description": "1=fresh, 0=maintenance",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{url}}/forecast/td-actual-import",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"forecast",
+										"td-actual-import"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Forecast-TD-Actual-List",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{auth_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "org_public_id",
+											"value": "{{org_public_id}}",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{url}}/forecast/td-actual-list",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"forecast",
+										"td-actual-list"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Forecast-TD-Forecast-List",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{auth_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"org_public_id\":\"{{org_public_id}}\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}/forecast/td-forecast-list?limit=10&offset=5&class_id=44&location_id=&week_id=&week_of_creation=2020_35",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"forecast",
+										"td-forecast-list"
+									],
+									"query": [
+										{
+											"key": "limit",
+											"value": "10"
+										},
+										{
+											"key": "offset",
+											"value": "5"
+										},
+										{
+											"key": "class_id",
+											"value": "44"
+										},
+										{
+											"key": "location_id",
+											"value": ""
+										},
+										{
+											"key": "week_id",
+											"value": ""
+										},
+										{
+											"key": "week_of_creation",
+											"value": "2020_35"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Forecast-TD-Forecast-List-Chart",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{auth_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"org_public_id\":\"{{org_public_id}}\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}/forecast/td-forecast-line-chart?class_id=10",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"forecast",
+										"td-forecast-line-chart"
+									],
+									"query": [
+										{
+											"key": "class_id",
+											"value": "10"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Forecast-TD-Forecast-Download",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{auth_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}/forecast/td-forecast-download?org_public_id={{org_public_id}}&token={{auth_token}}",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"forecast",
+										"td-forecast-download"
+									],
+									"query": [
+										{
+											"key": "org_public_id",
+											"value": "{{org_public_id}}"
+										},
+										{
+											"key": "token",
+											"value": "{{auth_token}}"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Forecast-TD-Week-Of-Creation",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{auth_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "org_public_id",
+											"value": "{{org_public_id}}",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{url}}/forecast/td-woc",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"forecast",
+										"td-woc"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "RO",
+					"item": [
+						{
+							"name": "Forecast-Reorder-List",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{auth_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"org_public_id\":\"{{org_public_id}}\",\n    \"week_of_creation\":\"\",\n    \n    \"distributor_id\":[],\n    \"brand_id\":[],\n    \"location_id\":[],\n    \"product_type_id\":[],\n    \"sub_type_id\":[],\n\n    \"no_reco\":\"\",\n    \"pred_oos\":\"\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}/forecast/reorder-list?limit=500&offset=1",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"forecast",
+										"reorder-list"
+									],
+									"query": [
+										{
+											"key": "limit",
+											"value": "500"
+										},
+										{
+											"key": "offset",
+											"value": "1"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Forecast-Reorder-Search-List",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{auth_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"org_public_id\":\"{{org_public_id}}\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}/forecast/reorder-search-list",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"forecast",
+										"reorder-search-list"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Forecast-Reorder-SubType-LIst",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{auth_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"org_public_id\":\"{{org_public_id}}\",\n    \"product_id\":[15,16]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}/forecast/reorder-sub-type-list",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"forecast",
+										"reorder-sub-type-list"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Forecast-Reorder-Download",
+							"protocolProfileBehavior": {
+								"disableBodyPruning": true
+							},
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{auth_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "GET",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}/forecast/reorder-download?org_public_id={{org_public_id}}&token={{auth_token}}&week_of_creation=\"\"&distributor_id=[]&brand_id=[]&product_type_id=[]&sub_type_id=\"\"&no_reco=\"\"&pred_oos=\"\"&limit=1000&offset=0",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"forecast",
+										"reorder-download"
+									],
+									"query": [
+										{
+											"key": "org_public_id",
+											"value": "{{org_public_id}}"
+										},
+										{
+											"key": "token",
+											"value": "{{auth_token}}"
+										},
+										{
+											"key": "week_of_creation",
+											"value": "\"\""
+										},
+										{
+											"key": "distributor_id",
+											"value": "[]"
+										},
+										{
+											"key": "brand_id",
+											"value": "[]"
+										},
+										{
+											"key": "product_type_id",
+											"value": "[]"
+										},
+										{
+											"key": "sub_type_id",
+											"value": "\"\""
+										},
+										{
+											"key": "no_reco",
+											"value": "\"\""
+										},
+										{
+											"key": "pred_oos",
+											"value": "\"\""
+										},
+										{
+											"key": "limit",
+											"value": "1000"
+										},
+										{
+											"key": "offset",
+											"value": "0"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Forecast-RO-Week-Of-Creation",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{auth_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "org_public_id",
+											"value": "{{org_public_id}}",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{url}}/forecast/ro-woc",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"forecast",
+										"ro-woc"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Forecast-ROI-Booster-Import",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{auth_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "org_public_id",
+											"value": "{{org_public_id}}",
+											"type": "text"
+										},
+										{
+											"key": "file",
+											"type": "file",
+											"src": "/C:/Users/kailash/Desktop/td_bu/roi-booster-csv-format.csv"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{url}}/forecast/roi-booster-import",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"forecast",
+										"roi-booster-import"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Forecast-ROI-Booster-Listing",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{auth_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"org_public_id\":\"{{org_public_id}}\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}/forecast/roi-booster-list?limit=10&offset=0",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"forecast",
+										"roi-booster-list"
+									],
+									"query": [
+										{
+											"key": "limit",
+											"value": "10"
+										},
+										{
+											"key": "offset",
+											"value": "0"
+										}
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Forecast-ROI-Booster-Detail",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{auth_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"org_public_id\":\"{{org_public_id}}\",\n    \"booster_id\":\"1\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}/forecast/roi-booster-detail",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"forecast",
+										"roi-booster-detail"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Forecast-ROI-Booster-Dismiss",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{auth_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"org_public_id\":\"{{org_public_id}}\",\n    \"booster_id\":\"4\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}/forecast/roi-booster-dismiss",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"forecast",
+										"roi-booster-dismiss"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Product",
+					"item": [
+						{
+							"name": "Products-Import",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{auth_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "formdata",
+									"formdata": [
+										{
+											"key": "org_public_id",
+											"value": "{{org_public_id}}",
+											"type": "text"
+										},
+										{
+											"key": "file",
+											"type": "file",
+											"src": "/E:/td_bu/product-sample-file.csv"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{url}}/forecast/product-import",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"forecast",
+										"product-import"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Product List",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{auth_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "urlencoded",
+									"urlencoded": [
+										{
+											"key": "org_public_id",
+											"value": "{{org_public_id}}",
+											"description": "organization public id",
+											"type": "text"
+										}
+									]
+								},
+								"url": {
+									"raw": "{{url}}/forecast/product-list?limit=10000&offset=0&sort_by=product_name&sort_type=asc",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"forecast",
+										"product-list"
+									],
+									"query": [
+										{
+											"key": "limit",
+											"value": "10000"
+										},
+										{
+											"key": "offset",
+											"value": "0"
+										},
+										{
+											"key": "sort_by",
+											"value": "product_name"
+										},
+										{
+											"key": "sort_type",
+											"value": "asc"
+										}
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Forecast-Table",
+					"item": [
+						{
+							"name": "Forecast-Table",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{auth_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"org_public_id\": \"{{org_public_id}}\",\n    \"class_id\": \"000100120100\",\n    \"left_menu\": {\n        \"h1\": \"Products\",\n        \"h2\": \"Edible\",\n        \"h3\": \"Chocolate\"\n    },\n    \"start_quarter\": \"Q3_2020\",\n    \"end_quarter\": \"Q3_2020\",\n    \"main_version\": \"auto\",\n    \"compare_version\": \"actual\",\n    \"show_in\": \"weekly\",\n    \"location_id\": [\"3\"]\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}/forecast/table",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"forecast",
+										"table"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Forecast-Table-Actual",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{auth_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"org_public_id\":\"{{org_public_id}}\",\n    \"class_id\":\"\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}/forecast/table-actual",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"forecast",
+										"table-actual"
+									]
+								}
+							},
+							"response": []
+						},
+						{
+							"name": "Forecast-Table-Auto",
+							"request": {
+								"auth": {
+									"type": "bearer",
+									"bearer": [
+										{
+											"key": "token",
+											"value": "{{auth_token}}",
+											"type": "string"
+										}
+									]
+								},
+								"method": "POST",
+								"header": [],
+								"body": {
+									"mode": "raw",
+									"raw": "{\n    \"org_public_id\":\"{{org_public_id}}\",\n    \"class_id\":\"\"\n}",
+									"options": {
+										"raw": {
+											"language": "json"
+										}
+									}
+								},
+								"url": {
+									"raw": "{{url}}/forecast/table-auto",
+									"host": [
+										"{{url}}"
+									],
+									"path": [
+										"forecast",
+										"table-auto"
+									]
+								}
+							},
+							"response": []
+						}
+					]
+				},
+				{
+					"name": "Treez-Class-Import",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n     \"org_public_id\":\"{{org_public_id}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/script/treez-class-import",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"script",
+								"treez-class-import"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Treez-Location-Import",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n     \"org_public_id\":\"{{org_public_id}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/script/treez-location-import",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"script",
+								"treez-location-import"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Treez-Distributor-Import",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n     \"org_public_id\":\"{{org_public_id}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/script/treez-distributor-import",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"script",
+								"treez-distributor-import"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Treez-Brands-Import",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n     \"org_public_id\":\"{{org_public_id}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/script/treez-brands-import",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"script",
+								"treez-brands-import"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Treez-Products-Import",
+					"request": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n     \"org_public_id\":\"{{org_public_id}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/script/treez-products-import",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"script",
+								"treez-products-import"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Forecast-H1-List",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"org_public_id\":\"{{org_public_id}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/forecast/h1-list",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"forecast",
+								"h1-list"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Forecast-H2-List ",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"org_public_id\":\"{{org_public_id}}\",\n    \"h1_meta_id\":2\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/forecast/h2-list",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"forecast",
+								"h2-list"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Forecast-H3-List",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"org_public_id\":\"{{org_public_id}}\",\n    \"h2_meta_id\":7\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/forecast/h3-list",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"forecast",
+								"h3-list"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Dashboard",
+			"item": [
+				{
+					"name": "Dashboard-Index",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"org_public_id\":\"{{org_public_id}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/dashboard/index",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"dashboard",
+								"index"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Dashboard-Sale",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"org_public_id\":\"{{org_public_id}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/dashboard/widgets/sales",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"dashboard",
+								"widgets",
+								"sales"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Dashboard-Reorder-Recommendation",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"org_public_id\":\"{{org_public_id}}\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/dashboard/widgets/reorder-recommendation",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"dashboard",
+								"widgets",
+								"reorder-recommendation"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "Dashboard-Five-Weeks-Forecast",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\n    \"org_public_id\":\"{{org_public_id}}\",\n    \"class_id\": \"\"\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/dashboard/widgets/five-weeks-forecast",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"dashboard",
+								"widgets",
+								"five-weeks-forecast"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "Logs",
+			"item": [
+				{
+					"name": "Log List",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "urlencoded",
+							"urlencoded": [
+								{
+									"key": "org_public_id",
+									"value": "{{org_public_id}}",
+									"description": "organization public id",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url}}/log/list?limit=1000&offset=0&sort_by=page_name&sort_type=asc",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"log",
+								"list"
+							],
+							"query": [
+								{
+									"key": "limit",
+									"value": "1000"
+								},
+								{
+									"key": "offset",
+									"value": "0"
+								},
+								{
+									"key": "sort_by",
+									"value": "page_name"
+								},
+								{
+									"key": "sort_type",
+									"value": "asc"
+								}
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		},
+		{
+			"name": "TESTING",
+			"item": [
+				{
+					"name": "{{url}}/admin/sharp-delete",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/admin/sharp-delete",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"admin",
+								"sharp-delete"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "{{url}}/admin/sharp",
+					"request": {
+						"auth": {
+							"type": "bearer",
+							"bearer": [
+								{
+									"key": "token",
+									"value": "{{auth_token}}",
+									"type": "string"
+								}
+							]
+						},
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "file",
+									"type": "file",
+									"src": "/home/administrator/Pictures/Screenshot from 2020-08-17 18-58-05.png"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url}}/admin/sharp",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"admin",
+								"sharp"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "{{url}}/cron/multi-export-test",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/cron/multi-export-test",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"cron",
+								"multi-export-test"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "{{url}}/cron/multi-database-test",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/cron/multi-database-test",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"cron",
+								"multi-database-test"
+							]
+						}
+					},
+					"response": []
+				},
+				{
+					"name": "{{url}}/cron/database",
+					"request": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/cron/database",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"cron",
+								"database"
+							]
+						}
+					},
+					"response": []
+				}
+			]
+		}
+	],
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"exec": [
+					""
+				]
+			}
+		}
+	],
+	"variable": [
+		{
+			"key": "url",
+			"value": "http://localhost:8080"
+		}
+	]
+}
